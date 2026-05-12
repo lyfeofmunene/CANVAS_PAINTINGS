@@ -41,6 +41,20 @@
   background-image: url('/src/Components/1.poster_1232.webp');
   object-fit:cover;
   width: 100%;
-  height: 1200px;
+  height: 1100px;
 }
+
+.footer {
+    background-color:#C3579D;
+    color: #E9D8E1;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+  }
+
+
+
 

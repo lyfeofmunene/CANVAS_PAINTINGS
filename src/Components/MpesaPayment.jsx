@@ -23,7 +23,7 @@ const MpesaPayment = () => {
       formData.append("phone",phone)
       formData.append("amount",product.product_cost)
       // adding base url to make request
-      const response = await axios .post("https://george.alwaysdata.net/api/mpes_payment",formData)
+      const response = await axios .post("https://georgefungo.alwaysdata.net/api/mpesa_payment",formData)
       setSuccess(response.data.message)
       setLoading("")
     }catch(error){

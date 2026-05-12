@@ -5,46 +5,54 @@ import 'bootstrap/dist/js/bootstrap.min.js';
 import { BrowserRouter as Router,Routes,Route,Link} from 'react-router-dom';
 import Signup from './Components/Signup';
 import Addcanvas from './Components/Addcanvas';
-import GetCanvas from './Components/GetCanvas';
+import ExploreCanvas from './Components/ExploreCanvas';
 import Signin from './Components/Signin';
 import MpesaPayment from './Components/MpesaPayment';
-function App(){
-  return(
+import Footer from './Components/Footer';
+import Navbar from './Components/Navbar';
+import Carousel from './Components/Courosel';
+import ChatBot from './Components/chatbot';
+import ViewCart from './Components/ViewCart';
+
+function App() {
+
+  return (
     <div className='image'>
-    <Router>
-    <div className="App">
-     <div className='App-header'>
-      <h1 className='text-danger'>Welcome to canvas painting</h1>
-      </div>
-     
+      <Router>
+        <div className="App">
 
-      {/* link to connect the routes*/}
-      <nav>
-        <Link to='/signup' className='btn btn-outline-success ms-2'>Signup</Link>
-        <Link to='/signin' className='btn btn-outline-warning ms-2'>Sigin</Link>
-        <Link to='/' className='btn btn-outline-warning ms-2'>Getcanvas</Link>
-        
-        <Link to='/addproduct' className='btn btn-outline-warning ms-2'>Add Addcanvaspainting</Link>
-      </nav>
-{/* routing the components */}
-<Routes>
-  <Route path='/signin' element={<Signin/>}/>
-  <Route path='/signup' element={<Signup/>}/>
-  <Route path='/addproduct' element={<Addcanvas/>}/>
-   <Route path='/' element={<GetCanvas/>}/>
-    <Route path='/makepayment' element={<MpesaPayment/>}/>
+          <div className='App-header'>
+            <h1 className='text-success'>Explore Stunning Artwork</h1>
+          </div>
 
-</Routes>
+          <Navbar/>
+           <Carousel/>
+         
+          <Routes>
+            <Route path='/signin' element={<Signin />} />
+            <Route path='/signup' element={<Signup />} />
+            <Route path='/addcanvas' element={<Addcanvas />} />
+            <Route path='/' element={<ExploreCanvas />} />
+            <Route path='/makepayment' element={<MpesaPayment />} />
+            <Route path='/cart' element={<ViewCart/>}/>
+          </Routes>
 
+          <Footer/>
 
+        </div>
+      </Router>
 
+      <section>
+        <div style={{ backgroundColor: "#C3579D", textAlign: "center", padding: "10px" }}>
+          <marquee behavior="" direction="right">
+          <h5>Developed by <i>._I.T.S ._M.U.N.E.N.E.@.2.5.4._</i></h5>
+          </marquee>
+        </div>
+         <ChatBot/>
+      </section><br /><br />
+      
     </div>
-    </Router>
-    <footer>
-      <h2 marquee='right'>Welcome to JIJO@254</h2>
-    </footer>
-      </div>
-  
-  );
-  }
+  );      
+}
+
 export default App;
