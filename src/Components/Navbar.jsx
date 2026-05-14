@@ -1,5 +1,6 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react"
+import munene from './img/munene.avif';
 const Navbar = () => {
    const [search, setSearch] = useState("")
 
@@ -27,9 +28,16 @@ const Navbar = () => {
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark px-3">
       <NavLink className="navbar-brand text-warning fw-bold" to="/">
+       <img
+    src={munene}
+    alt="logo"
+    width="250px"
+    height="250px"
+    className="me-2 rounded-circle"
+  />
         Canvas Paints
       </NavLink>
-
+      
       {/* Mobile toggle */}
       <button
         className="navbar-toggler"
@@ -51,7 +59,7 @@ const Navbar = () => {
           {/* Always visible */}
           <li className="nav-item">
             <NavLink to="/" className="nav-link">
-              GetCanvas
+              ExploreCanvas
             </NavLink>
           </li>
 

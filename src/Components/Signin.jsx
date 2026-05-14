@@ -32,26 +32,41 @@ const Signin = () => {
       }else{
         setError(Error.message)
       }
-    }catch (error){
-      setError(Error.message)
+    }catch (error) {
+  console.log("FULL ERROR:", error)
 
-    }
-    }
+  if (error.response) {
+    // Server responded (like 500)
+    setError(error.response.data?.message || "Server error")
+  } else if (error.request) {
+    // No response
+    setError("No response from server")
+  } else {
+    // Other errors
+    setError(error.message)
+  }
+
+  setLoading("")
+}
+  }
   return (
     <div className='row justify-content-center'>
       <div className='col-md-6 card shadow ms-2 p-4'> 
         <h1>Signin</h1>
          {/* binding variables */}
        
-        {success}
-        {loading}
-        {Error}
-        
+       {Error && <p className="text-danger">{Error}</p>}
+        {success && <p className="text-success">{success}</p>}
+        {loading && <p className="text-warning">{loading}</p>}
         {/* signin form*/}
-        <form action="" onSubmit={handleSignin}>
-          <input type="email" placeholder='Enter Email' className='form-control btn btn-success' onChange={(e=>setEmail(e.target.value))}/><br /><br />
-          <input type='password' placeholder='Enter password' className='form-control btn btn-success'onChange={(e=>setPassword(e.target.value))}/><br /><br/>
-          <input type="submit" value="signin" className='btn btn-outline-success w-70'/><br />
+       <form 
+  className='formheader p-4'
+  onSubmit={handleSignin}
+  style={{ backgroundColor: "#066330ff", borderRadius: "10px" }}
+>
+          <input type="email" placeholder='Enter Email' className='form-control' onChange={(e=>setEmail(e.target.value))}/><br /><br />
+          <input type='password' placeholder='Enter password' className='form-control'onChange={(e=>setPassword(e.target.value))}/><br /><br/>
+          <input type="submit" value="signin" className='btn btn-outline-danger w-70'/><br />
           {/* incase if you dont have an account*/}
           <Link to ='/signin'>Dont have an account? signup</Link>
         </form>

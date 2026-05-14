@@ -17,7 +17,7 @@ import ViewCart from './Components/ViewCart';
 function App() {
 
   return (
-    <div className='image'>
+    <div className='img'>
       <Router>
         <div className="App">
 

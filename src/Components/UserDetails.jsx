@@ -1,7 +1,7 @@
 import  { useEffect, useState } from 'react'
 
 const UserDetails = () => {
-  const [user, setUser] = useState(null)
+  const [user, setUser] = useState()
 
   // Load user from localStorage
   useEffect(() => {

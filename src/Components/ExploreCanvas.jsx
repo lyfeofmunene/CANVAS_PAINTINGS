@@ -22,7 +22,7 @@ const ExploreCanvas = () => {
 
   const navigate = useNavigate()
 
-  // ✅ LOAD PRODUCTS
+  //  LOAD PRODUCTS
   const getproducts = async () => {
     setLoading("Please wait, retrieving products...")
 
@@ -44,14 +44,14 @@ const ExploreCanvas = () => {
     getproducts()
   }, [])
 
-  // ✅ LOAD CART FROM LOCALSTORAGE
+  //  LOAD CART FROM LOCALSTORAGE
   useEffect(() => {
     const savedCart =
       JSON.parse(localStorage.getItem("cart")) || []
     setCart(savedCart)
   }, [])
 
-  // ✅ ADD TO CART FUNCTION
+  //  ADD TO CART FUNCTION
   const addToCart = (product) => {
     let existingCart =
       JSON.parse(localStorage.getItem("cart")) || []
@@ -76,7 +76,7 @@ const ExploreCanvas = () => {
     alert("Added product:",product)
   }
 
-  // ✅ FILTER + SORT
+  //  FILTER + SORT
   useEffect(() => {
     let updatedProducts = [...products]
 
@@ -134,7 +134,7 @@ const ExploreCanvas = () => {
         </button>
       </div>
 
-      <h3>Available Canvases</h3>
+      <h3 className='text-light'>Available Canvases</h3>
 
       {/* FILTERS */}
       <div className='row mb-4'>

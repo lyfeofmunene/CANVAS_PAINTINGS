@@ -42,7 +42,11 @@ const MpesaPayment = () => {
         <div>
           <h5>Product name:{product.product_name}</h5>
           <p>Product cost:{product.product_cost}</p>
-          <form action="" onSubmit={handlesubmit}>
+         <form 
+  className='formheader p-4'
+  onSubmit={handlesubmit}
+  style={{ backgroundColor: "#f8f9fa", borderRadius: "10px" }}
+>
             <input 
             type="tel"
             placeholder='Enter phone number'
